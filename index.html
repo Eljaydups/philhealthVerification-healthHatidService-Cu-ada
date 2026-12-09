@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PhilHealth | Client Verification System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="brand">
+            <div class="brand-logo">P</div>
+            <div>
+                <h2>PhilHealth</h2>
+                <span>Client Verification System</span>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#verification">Client Verification</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="home">
+
+        <!-- Welcome Section -->
+        <section class="hero">
+            <span class="eyebrow">MEMBER INFORMATION SERVICES</span>
+
+            <h1>Client Information &<br>
+                Registration Verification</h1>
+
+            <p>
+                Search and verify client information using their
+                complete name or PhilHealth identification number.
+            </p>
+        </section>
+
+        <!-- Search Section -->
+        <section class="main-card" id="verification">
+
+            <div class="section-title">
+                <div>
+                    <h2>Client Verification</h2>
+                    <p>Enter the client's information to begin searching.</p>
+                </div>
+
+                <span class="live-label">● SYSTEM READY</span>
+            </div>
+
+            <form id="searchForm">
+
+                <!-- Name Search -->
+                <div class="form-heading">
+                    <span class="step-number">01</span>
+                    <div>
+                        <h3>Search by Client Name</h3>
+                        <p>Enter the complete name of the client.</p>
+                    </div>
+                </div>
+
+                <div class="input-grid">
+
+                    <div class="input-group">
+                        <label for="firstName">First Name</label>
+                        <input
+                            type="text"
+                            id="firstName"
+                            placeholder="Enter first name"
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <label for="middleName">Middle Name</label>
+                        <input
+                            type="text"
+                            id="middleName"
+                            placeholder="Enter middle name"
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <label for="lastName">Last Name</label>
+                        <input
+                            type="text"
+                            id="lastName"
+                            placeholder="Enter last name"
+                        >
+                    </div>
+
+                </div>
+
+
+<!-- Additional Optional Personal Information -->
+<div class="form-heading">
+    <span class="step-number">03</span>
+    <div>
+        <h3>Additional Personal Information</h3>
+        <p>All fields are optional. Leave them blank if not applicable.</p>
+    </div>
+</div>
+
+<!-- Spouse's Information -->
+<div class="input-group">
+    <label>Spouse's Information (Optional)</label>
+</div>
+
+<div class="input-grid name-fields-grid">
+    <div class="input-group">
+        <label for="spouseFirstName">Spouse's First Name</label>
+        <input
+            type="text"
+            id="spouseFirstName"
+            name="spouseFirstName"
+            placeholder="Enter first name"
+        >
+    </div>
+
+    <div class="input-group">
+        <label for="spouseMiddleName">Spouse's Middle Name</label>
+        <input
+            type="text"
+            id="spouseMiddleName"
+            name="spouseMiddleName"
+            placeholder="Enter middle name"
+        >
+    </div>
+
+    <div class="input-group">
+        <label for="spouseLastName">Spouse's Last Name</label>
+        <input
+            type="text"
+            id="spouseLastName"
+            name="spouseLastName"
+            placeholder="Enter last name"
+        >
+    </div>
+</div>
+
+<!-- Mother's Maiden Name -->
+<div class="input-group">
+    <label>Mother's Maiden Name (Optional)</label>
+</div>
+
+<div class="input-grid name-fields-grid">
+    <div class="input-group">
+        <label for="motherFirstName">Mother's First Name</label>
+        <input
+            type="text"
+            id="motherFirstName"
+            name="motherFirstName"
+            placeholder="Enter first name"
+        >
+    </div>
+
+    <div class="input-group">
+        <label for="motherMiddleName">Mother's Middle Name</label>
+        <input
+            type="text"
+            id="motherMiddleName"
+            name="motherMiddleName"
+            placeholder="Enter middle name"
+        >
+    </div>
+
+    <div class="input-group">
+        <label for="motherMaidenLastName">Mother's Maiden Last Name</label>
+        <input
+            type="text"
+            id="motherMaidenLastName"
+            name="motherMaidenLastName"
+            placeholder="Enter maiden last name"
+        >
+    </div>
+</div>
+
+
+                <!-- Search Divider -->
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+
+                <!-- ID Search -->
+                <div class="form-heading">
+                    <span class="step-number">02</span>
+                    <div>
+                        <h3>Search by PhilHealth ID</h3>
+                        <p>Use this option if the client's name cannot be found.</p>
+                    </div>
+                </div>
+
+                <div class="input-group id-input">
+                    <label for="philhealthId">PhilHealth ID Number</label>
+                    <input
+                        type="text"
+                        id="philhealthId"
+                        placeholder="Example: 12-345678901-2"
+                    >
+                </div>
+
+                <!-- Buttons -->
+                <div class="button-group">
+                    <button type="submit" class="search-btn">
+                        Search Client <span>→</span>
+                    </button>
+
+                    <button type="reset" class="clear-btn">
+                        Clear Fields
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- Results Section -->
+        <section class="main-card result-card">
+
+            <div class="section-title">
+                <div>
+                    <h2>Client Information</h2>
+                    <p>Verified client information and registration status.</p>
+                </div>
+            </div>
+
+            <div id="resultContent" aria-live="polite">
+
+                <div class="empty-state">
+                    <div class="empty-icon">⌕</div>
+                    <h3>Awaiting Client Search</h3>
+                    <p>
+                        Client information will appear here
+                        after a successful search.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Notice -->
+        <div class="notice">
+            <strong>Academic Demonstration:</strong>
+            This website uses fictional sample client records.
+            It is not connected to the official PhilHealth database.
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <h3>PhilHealth Client Verification System</h3>
+        <p>BSIT Academic Project | 2026</p>
+        <span>Educational demonstration only</span>
+    </footer>
+
+    <!-- Floating Member Registration Button -->
+    <a href="application.html" class="registration-float">
+        <span class="registration-icon">+</span>
+        <span>Member Registration</span>
+    </a>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>

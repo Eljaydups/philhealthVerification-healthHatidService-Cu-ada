@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhilHealth | Member Application</title>
+    <link rel="stylesheet" href="application.css">
+</head>
+<body>
+
+<header class="app-header">
+    <div class="brand">
+        <div class="brand-logo">P</div>
+        <div>
+            <h2>PhilHealth</h2>
+            <span>Member Application Form</span>
+        </div>
+    </div>
+    <a href="index.html" class="back-home">← Back to Home</a>
+</header>
+
+<main class="application-container">
+
+    <section class="intro">
+        <span class="eyebrow">MEMBER INFORMATION SERVICES</span>
+        <h1>Member Application Form</h1>
+        <p>Please provide accurate information.</p>
+    </section>
+
+    <section class="form-card" id="formCard">
+
+        <div class="form-top">
+            <div>
+                <h2>Member Application</h2>
+                <p>Complete all required fields marked with *</p>
+            </div>
+            <span class="form-label">ACADEMIC FORM</span>
+        </div>
+
+        <div class="progress-section">
+            <div class="progress-info">
+                <span id="pageLabel">PAGE 1 OF 2</span>
+                <span id="progressPercent">50% Complete</span>
+            </div>
+            <div class="progress-track">
+                <div id="progressBar"></div>
+            </div>
+            <div class="step-indicators">
+                <span class="step active" id="step1">1 &nbsp; Personal Information</span>
+                <span class="step" id="step2">2 &nbsp; Additional Information</span>
+            </div>
+        </div>
+
+        <form id="applicationForm" novalidate>
+
+            <!-- PAGE 1 -->
+            <div class="form-page" id="page1">
+
+                <div class="page-heading">
+                    <span class="page-number">01</span>
+                    <div>
+                        <h3>Personal Information</h3>
+                        <p>Basic information about the applicant.</p>
+                    </div>
+                </div>
+
+                <div class="field-grid">
+                    <div class="field">
+                        <label for="firstName">First Name *</label>
+                        <input type="text" id="firstName" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="middleName">Middle Name</label>
+                        <input type="text" id="middleName">
+                    </div>
+
+                    <div class="field">
+                        <label for="lastName">Last Name *</label>
+                        <input type="text" id="lastName" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="age">Age *</label>
+                        <input type="number" id="age" min="18" max="120" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="sex">Sex *</label>
+                        <select id="sex" required>
+                            <option value="">Select sex</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="civilStatus">Civil Status *</label>
+                        <select id="civilStatus" required>
+                            <option value="">Select civil status</option>
+                            <option>Single</option>
+                            <option>Married</option>
+                            <option>Widowed</option>
+                        </select>
+                    </div>
+
+                    <div class="field full-width">
+                        <label for="philhealthId">PhilHealth ID Number (Optional)</label>
+                        <input type="text" id="philhealthId"
+                               placeholder="Leave blank if not yet registered">
+                    </div>
+                </div>
+
+                <div class="form-buttons">
+                    <a href="index.html" class="secondary-btn">Cancel</a>
+                    <button type="button" id="clearFormBtn" class="secondary-btn">
+                        Clear Form
+                    </button>
+                    <button type="button" id="nextBtn" class="primary-btn">
+                        Next →
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 2 -->
+            <div class="form-page" id="page2" hidden>
+
+                <div class="page-heading">
+                    <span class="page-number">02</span>
+                    <div>
+                        <h3>Additional Information</h3>
+                        <p>Address, application details, and dependents.</p>
+                    </div>
+                </div>
+
+                <div class="field-grid">
+                    <div class="field full-width">
+                        <label for="address">Complete Residential Address *</label>
+                        <textarea id="address" rows="3" required></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label for="contact">Contact Number *</label>
+                        <input type="tel" id="contact" maxlength="11"
+                               placeholder="09XXXXXXXXX" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Email Address (Optional)</label>
+                        <input type="email" id="email" placeholder="example@gmail.com">
+                    </div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <!-- DEPENDENT CHILDREN -->
+                <section class="dependent-section">
+                    <div class="dependent-heading">
+                        <div>
+                            <h3>Dependent Children</h3>
+                            <p>List your dependent children below 18 years old.</p>
+                        </div>
+                        <span class="dependent-tag">UP TO 3 CHILDREN</span>
+                    </div>
+
+                    <div class="information-note">
+                        <strong>Important:</strong>
+                        Enter the details of each child you want to include.
+                        Children must be below 18 years old. Leave a child entry
+                        blank if it does not apply.
+                    </div>
+
+                    <div class="child-card">
+                        <h4>Child 1</h4>
+                        <div class="field-grid">
+                            <div class="field full-width">
+                                <label for="child1Name">Child's Full Name</label>
+                                <input type="text" id="child1Name"
+                                       class="child-name">
+                            </div>
+                            <div class="field">
+                                <label for="child1Birth">Date of Birth</label>
+                                <input type="date" id="child1Birth"
+                                       class="child-birth">
+                            </div>
+                            <div class="field">
+                                <label for="child1Age">Age</label>
+                                <input type="text" id="child1Age"
+                                       class="child-age" placeholder="Automatically calculated"
+                                       readonly>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="child-card">
+                        <h4>Child 2</h4>
+                        <div class="field-grid">
+                            <div class="field full-width">
+                                <label for="child2Name">Child's Full Name</label>
+                                <input type="text" id="child2Name"
+                                       class="child-name">
+                            </div>
+                            <div class="field">
+                                <label for="child2Birth">Date of Birth</label>
+                                <input type="date" id="child2Birth"
+                                       class="child-birth">
+                            </div>
+                            <div class="field">
+                                <label for="child2Age">Age</label>
+                                <input type="text" id="child2Age"
+                                       class="child-age" placeholder="Automatically calculated"
+                                       readonly>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="child-card">
+                        <h4>Child 3</h4>
+                        <div class="field-grid">
+                            <div class="field full-width">
+                                <label for="child3Name">Child's Full Name</label>
+                                <input type="text" id="child3Name"
+                                       class="child-name">
+                            </div>
+                            <div class="field">
+                                <label for="child3Birth">Date of Birth</label>
+                                <input type="date" id="child3Birth"
+                                       class="child-birth">
+                            </div>
+                            <div class="field">
+                                <label for="child3Age">Age</label>
+                                <input type="text" id="child3Age"
+                                       class="child-age" placeholder="Automatically calculated"
+                                       readonly>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="section-divider"></div>
+
+                <!-- APPLICATION DETAILS -->
+                <div class="field-grid">
+                    <div class="field full-width">
+                        <label for="applicationType">Type of Application *</label>
+                        <select id="applicationType" required>
+                            <option value="">Select application type</option>
+                            <option>New Membership Registration</option>
+                            <option>Correction of Name</option>
+                            <option>Update of Personal Information</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field-grid correction-section" id="correctionFields" hidden>
+                    <div class="field">
+                        <label for="oldName">Existing Registered Name *</label>
+                        <input type="text" id="oldName">
+                    </div>
+                    <div class="field">
+                        <label for="correctedName">Corrected Name *</label>
+                        <input type="text" id="correctedName">
+                    </div>
+                </div>
+
+                <div class="field-grid">
+                    <div class="field full-width">
+                        <label for="reason">Reason for Application *</label>
+                        <textarea id="reason" rows="3"
+                                  placeholder="Explain the reason for your application..."
+                                  required></textarea>
+                    </div>
+
+                    <div class="field full-width">
+                        <label for="applicationDate">Date of Application *</label>
+                        <input type="date" id="applicationDate" required>
+                    </div>
+                </div>
+
+                <div class="declaration">
+                    <h4>Applicant Declaration</h4>
+                    <p>
+                        I hereby declare that the information provided in this
+                        application form is true and accurate to the best of my knowledge.
+                    </p>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="declaration" required>
+                        I confirm that the information I provided is correct.
+                    </label>
+                </div>
+
+                <div class="field">
+                    <label for="signature">Applicant Full Name / Electronic Signature *</label>
+                    <input type="text" id="signature"
+                           placeholder="Type your complete name" required>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="button" id="backBtn" class="secondary-btn">
+                        ← Previous Page
+                    </button>
+                    <button type="submit" class="primary-btn">
+                        Review Application →
+                    </button>
+                </div>
+
+            </div>
+        </form>
+    </section>
+
+    <!-- REVIEW MODAL -->
+    <div class="modal" id="summaryModal" hidden>
+        <div class="modal-content">
+            <h2>Review Your Application</h2>
+            <p>Please check your information before confirming.</p>
+
+            <div id="summaryContent" class="summary-grid"></div>
+
+            <div class="form-buttons">
+                <button type="button" id="editBtn" class="secondary-btn">
+                    ← Edit Information
+                </button>
+                <button type="button" id="confirmBtn" class="primary-btn">
+                    Confirm Application
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUCCESS MESSAGE -->
+    <section class="success-container" id="successContainer" hidden>
+        <div class="success-icon">✓</div>
+        <h1>Application Completed!</h1>
+        <p>Your application information has been reviewed successfully.</p>
+        <p class="success-note">
+            Academic demonstration only. No information has been sent
+            to or saved in the official PhilHealth system.
+        </p>
+        <div class="form-buttons">
+            <a href="index.html" class="primary-btn">Return Home</a>
+            <button type="button" id="newFormBtn" class="secondary-btn">
+                New Application
+            </button>
+        </div>
+    </section>
+
+</main>
+
+<script src="application.js"></script>
+</body>
+</html>
